@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>The Last 10 Seconds — Play the circuit lab</title>
+<meta name="description" content="A classroom escape game about physics. Watch a ten-second rescue and try the spare lamp puzzle.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#eef3f3;--muted:#b3c4cc;--accent:#ffc260;--sea:#6be6d6;--rule:#2b404d;--ink:#06131d;color-scheme:dark}
+body{margin:0;background:#08151e;color:var(--paper);font:17px/1.58 system-ui,-apple-system,sans-serif}
+a{color:var(--sea);text-underline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
+.wrap{width:min(1160px,90%);margin:auto}
+nav,footer,.links,.pair{display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{min-height:68px;padding:14px 0}
+.eyebrow,nav,footer,.stamp{font:600 13px/1.55 ui-monospace,"Courier New",monospace;text-transform:uppercase;letter-spacing:.08em}
+.brand{color:var(--accent);font-weight:800;letter-spacing:.12em}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:white}
+.links{justify-content:start}
+.hero{background:linear-gradient(90deg,#03101ae8 0%,#06121cbd 36%,#06121c14 78%),linear-gradient(0deg,#06131dc0,transparent 33%),url(opening.jpg) center 45%/cover;position:relative;border-block:1px solid var(--rule)}
+.hero .wrap{padding-block:clamp(52px,6vw,90px) 65px}
+h1,h2,h3{line-height:1.04;text-wrap:balance;letter-spacing:-.04em;margin:0 0 20px}
+h1{font-size:clamp(52px,7.4vw,106px);font-weight:820}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(32px,3.4vw,50px)}
+h3{font-size:24px;letter-spacing:-.02em}
+p{margin:0 0 20px;color:var(--muted)}
+.hero p{max-width:495px;font-size:clamp(17px,1.52vw,21px);color:#eef6f9}
+.eyebrow{color:var(--sea);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;padding:14px 21px;min-height:48px;font:700 16px/1.3 system-ui;cursor:pointer;background:var(--accent);color:#0a1921;text-decoration:none}
+.btn:hover{background:#ffd997}
+.stamp{font-size:11px;color:#cad5db;position:absolute;right:4%;bottom:13px}
+section{padding:62px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%}
+#lab{grid-template-columns:1fr 1.16fr}
+video{display:block;width:100%;border-radius:6px;background:black;aspect-ratio:16/9}
+.caption{font-size:14px;line-height:1.5;margin:10px 0 0}
+figure{margin:0}
+strong{color:#f8f8f6}
+.lamp{padding:24px;background:#102531;border:1px solid #315163;border-radius:10px}
+svg{display:block;width:100%;height:auto}
+.bulb{stroke:#ffd178;stroke-width:4;fill:#edb44850;filter:drop-shadow(0 0 14px #ffb449);transition:.18s}
+#back{stroke:#8ba2ae;fill:none;filter:none}
+.on #main{filter:drop-shadow(0 0 4px #edae4b);fill:#efb24f25;stroke:#ffca74}
+.on #back{stroke:#ffca74;fill:#efb24f25;filter:drop-shadow(0 0 4px #edae4b)}
+#sw{transform-origin:296px 131px;transform:rotate(-20deg);transition:transform .2s}
+.on #sw{transform:rotate(0)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid #345360;padding:16px 0 20px}
+.stats small,.stats b{display:block;color:var(--muted);line-height:1.4}
+.stats b{font-size:clamp(21px,2vw,30px);color:var(--sea);font-variant-numeric:tabular-nums}
+.stats small{font-size:14px}
+.lamp .btn{width:100%;background:#7ce4d7}
+.lamp .btn:hover{background:#9afbee}
+#outcome{margin:14px 0 0;font-size:15px;color:var(--paper);min-height:3.5em}
+details{margin:16px 0 0;color:var(--muted)}
+summary{color:var(--sea);cursor:pointer;font-weight:600}
+#about{grid-template-columns:1fr 1fr;align-items:start}
+footer{font-size:12px;color:var(--muted);padding:30px 0}
+@media(max-width:800px){section,#lab,#about{grid-template-columns:1fr;gap:24px;padding-block:38px}.hero{background-position:58% center}#escape figure{order:2}.hero .wrap{padding-block:46px 54px}.hero p{text-shadow:0 1px 6px #020509}.lamp{padding:15px}nav{font-size:11px;gap:7px}.links{gap:13px}.stamp{font-size:9px}.stats small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body id="top">
+<nav class="wrap"><span class="brand">B7 &nbsp; / &nbsp; Physics game</span><div class="links"><a href="#escape">Escape</a><a href="#lab">Lab</a><a href="#about">Developer</a></div></nav>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Playable web prototype &nbsp; / &nbsp; 最后10秒</div>
+<h1>The Last<br><span>10</span> Seconds</h1>
+<p>The corridor is flooding. The pump is on, the lights are back, and the door still won’t open. Which switch would you turn off?</p>
+<div class="links"><a href="#lab" class="btn">Try the lamp puzzle &nbsp; ↓</a><a href="#escape">Watch a rescue</a></div>
+<div class="stamp">Opening cinematic &nbsp; / &nbsp; Pre-rendered</div>
+</div></header>
+<main class="wrap">
+<section id="escape"><figure>
+<video controls muted playsinline preload="metadata" poster="panel.jpg" aria-label="Silent capture of a successful run. An English description follows."><source src="escape.mp4" type="video/mp4">Your browser cannot play the capture.</video>
+<figcaption class="caption">Silent gameplay capture · Chinese interface. The player restores the lights and pump, powers the motor, then switches off camera 2 to open the door.</figcaption></figure>
+<div><div class="eyebrow">01 &nbsp; / &nbsp; The escape</div>
+<h2>One switch saves the run.</h2>
+<p>The lights, pump and door motor must stay powered at <strong>18 volts or more for two full seconds</strong>. On this panel, the first three moves leave just <strong>17.54 V</strong>. The door stalls.</p>
+<p>On the retry I turn off the camera. Voltage rises to <strong>18.30 V</strong>. The door opens with time to spare.</p>
+<p class="caption">Readings are rounded from two runs of the same in-game circuit. Other panels can have different loads.</p></div></section>
+<section id="lab"><div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Interactive example</div>
+<h2>Will the first lamp get dimmer?</h2>
+<p>Try the simpler circuit from the next chapter. Both lamps have a fixed resistance of 12 Ω. The 18 V battery has 6 Ω of internal resistance.</p>
+<p>Make a prediction, then switch on the spare lamp. Compare the <strong>total current</strong> with the <strong>current in the first lamp</strong>.</p>
+<p class="caption">This English example recreates the calculation. Open the original chapter below to explore the game.</p>
+</div>
+<div class="lamp" id="circuit">
+<svg viewBox="0 0 460 205" role="img" aria-label="One lamp on a battery, with a second lamp on a switchable parallel branch.">
+<g stroke="#acc9d5" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M216 181H30V57H165 M211 57H428V181H232 M30 131H165 M211 131H296 M352 131H428 M216 164V198 M232 172V190"/><path stroke="#ffcf78" id="sw" d="M296 131h56"/><circle cx="296" cy="131" r="3"/><circle cx="352" cy="131" r="3"/></g>
+<g font-family="system-ui" font-size="16" font-weight="600" fill="#cde1e6"><text x="41" y="43">First lamp</text><text x="41" y="117">Spare lamp</text><text x="249" y="42">12 Ω</text><text x="249" y="117">12 Ω</text><text x="250" y="200">18 V · 6 Ω internal</text></g>
+<g id="main" class="bulb"><circle cx="188" cy="57" r="23"/><path d="m172 41 32 32m0-32-32 32"/></g>
+<g id="back" class="bulb"><circle cx="188" cy="131" r="23"/><path d="m172 115 32 32m0-32-32 32"/></g>
+</svg>
+<div class="stats"><div><small>Terminal voltage</small><b id="u">12 V</b></div><div><small>Total current</small><b id="i">1.00 A</b></div><div><small>First lamp</small><b id="i1">1.00 A</b></div></div>
+<button type="button" class="btn" id="toggle" aria-pressed="false">Switch on the spare lamp</button>
+<p id="outcome" aria-live="polite">One lamp is on. The first lamp draws 1.00 A. What do you expect when a second path opens for the current?</p>
+</div>
+</section>
+<section id="original">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Original chapter</div><h2>Play the circuit lab.</h2>
+<p>Jump directly into mission 05. Use a desktop or a landscape display. The game interface is in Chinese. The lab can play sound.</p>
+<div class="links"><a class="btn" href="chapter.html#battery">Launch mission 05</a><a href="chapter.html">From the title screen</a></div></div>
+<div><h3>Quick guide</h3>
+<ol>
+<li>Start with <strong lang="zh">一盏灯</strong> (one lamp). Click <strong lang="zh">记录此刻</strong> to save the reading.</li>
+<li>Choose <strong lang="zh">两盏并联</strong> (two in parallel). Click <strong lang="zh">前后对照</strong> to compare.</li>
+<li>Close the comparison with <strong lang="zh">返回</strong>. Choose <strong lang="zh">换理想电源</strong> to try an ideal battery.</li>
+</ol>
+<p class="caption">The chapter saves local progress in this browser. Return here with your browser’s Back button.</p>
+</div></section>
+<section id="about"><div><div class="eyebrow">04 &nbsp; / &nbsp; Behind the game</div><h2>A question for my physics class.</h2></div>
+<div><p>I’m a high school physics teacher developing this game independently. I design the missions and check the calculations, with coding agents helping me build the web prototype.</p>
+<p>My next step is to replay switch inputs automatically, test the two-second rule, and try one scene in Godot. I want the player who opens the door to be able to explain why it worked.</p></div></section>
+</main>
+<footer class="wrap"><span>B7 &nbsp; / &nbsp; The Last 10 Seconds</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+el('toggle').onclick=()=>{
+ const on=el('circuit').classList.toggle('on'),load=on?6:12,total=18/(6+load),u=total*load;
+ el('u').textContent=u+' V';el('i').textContent=total.toFixed(2)+' A';el('i1').textContent=(u/12).toFixed(2)+' A';
+ el('toggle').setAttribute('aria-pressed',String(on));
+ el('toggle').textContent=on?'Switch off the spare lamp':'Switch on the spare lamp';
+ el('outcome').textContent=on?'The first lamp dims. More total current means a larger voltage drop inside the battery, leaving only 9 V across each lamp.':'The first lamp brightens again. The voltage across it returns to 12 V and its current returns to 1.00 A.';
+};
+</script>
+</body></html>
